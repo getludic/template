@@ -15,4 +15,4 @@ class Hello(Component[NoChildren, HelloAttrs]):
 
     @override
     def render(self) -> Box:
-        return Box(f"Hello, {b(self.attrs["name"])}! This is a sample component.")
+        return Box(t"Hello, {b(self.attrs["name"])}! This is a sample component.")
