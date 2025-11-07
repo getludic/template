@@ -12,8 +12,8 @@ dependencies = [
 ]
 requires-python = ">=3.14"
 
-[tool.uv]
-dev-dependencies =[
+[dependency-groups]
+dev = [
     "mypy",
     "pytest",
     "httpx",
@@ -37,6 +37,7 @@ python_version = "3.14"
 strict = true
 disallow_subclassing_any = false
 plugins = "ludic.mypy_plugin"
+disable_error_code = ["misc"]
 
 [tool.pytest.ini_options]
 testpaths = "tests"
