@@ -4,10 +4,11 @@
 
 ## Running the App
 
+The app needs Python 3.14 or newer.
+
 Using UV (recommended):
 
 ```
-uv venv --python 3.13
 uv sync
 uv run uvicorn --reload src.main:app
 ```
@@ -27,8 +28,17 @@ Using UV (recommended):
 uv run pytest
 ```
 
-Or without UV:
+Or without UV (needs pip 25.1 or newer):
 
 ```
+pip install --group dev
 pytest
 ```
+
+## Checking the Types
+
+```
+uv run mypy src tests
+```
+
+The rules for coding agents are in [AGENTS.md](AGENTS.md).

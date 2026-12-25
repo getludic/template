@@ -22,6 +22,6 @@ class Page(Component[AnyChildren, GlobalAttrs]):
                     Stack(*self.children, **self.attrs),
                     style={"padding-block": self.theme.sizes.xl},
                 ),
-                htmx_version="latest",
+                htmx_enabled=True,
             ),
         )

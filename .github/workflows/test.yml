@@ -53,7 +53,7 @@ jobs:
     - name: Run type checking with mypy
       working-directory: ./test-app
       run: |
-        uv run mypy src
+        uv run mypy src tests
 
     - name: Start application in background
       working-directory: ./test-app

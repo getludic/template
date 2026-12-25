@@ -3,7 +3,7 @@ from starlette.testclient import TestClient
 from src.main import app
 
 
-def test_bulk_update() -> None:
+def test_homepage() -> None:
     with TestClient(app) as client:
         response = client.get("/")
 
