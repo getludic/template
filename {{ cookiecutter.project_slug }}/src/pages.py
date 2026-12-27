@@ -4,7 +4,7 @@ from ludic.attrs import GlobalAttrs
 from ludic.catalog.layouts import Center, Stack
 from ludic.catalog.pages import Body, Head, HtmlPage
 from ludic.components import Component
-from ludic.html import meta, link
+from ludic.html import link
 from ludic.types import AnyChildren
 
 
@@ -13,7 +13,6 @@ class Page(Component[AnyChildren, GlobalAttrs]):
     def render(self) -> HtmlPage:
         return HtmlPage(
             Head(
-                meta(charset="utf-8"),
                 link(rel="icon", href="/static/favicon.png"),
                 title="{{ cookiecutter.project_name }}",
             ),
