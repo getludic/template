@@ -9,3 +9,4 @@ def test_homepage() -> None:
 
         assert response.status_code == 200
         assert b"Hello" in response.content
+        assert b'<html lang="en">' in response.content
