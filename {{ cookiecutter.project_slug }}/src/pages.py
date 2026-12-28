@@ -23,4 +23,5 @@ class Page(Component[AnyChildren, GlobalAttrs]):
                 ),
                 htmx_enabled=True,
             ),
+            lang="en",  # The language of the texts, screen readers need it
         )
