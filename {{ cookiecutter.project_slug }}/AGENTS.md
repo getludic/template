@@ -24,13 +24,12 @@ Run mypy after each edit and fix what it reports. The Ludic plugin set in `pypro
 
 - Mix text with elements in t-strings, not f-strings: `p(t"Hello {b('World')}!")`.
 - Text is escaped. Wrap only trusted HTML in `Safe`, never user input.
-- Prefer the catalog (`ludic.catalog.layouts`, `forms`, `tables`, ...) to raw elements such as `div`, `form` or `table`. Change its look through the theme, not with CSS.
+- Plain elements such as `table`, `form` or `details` look finished in a `Page`, without a class or CSS. Use the catalog (`ludic.catalog.layouts`, `forms`, `messages`, ...) for what HTML does not have. Change colors, fonts and sizes in the theme.
 - The HTTP methods of an `Endpoint` (`get`, `post`, `put`, ...) are class methods that usually return `Self`; `render()` builds the HTML.
-- Read form data with a handler parameter typed `Parser[SomeAttrs]` and call `.validate()`.
-- In links and `hx_*` attributes, use `request.url_path_for(...)` or the `.path` of `url_for(...)`, so a forged Host header cannot change them. Add a query string after the path.
+- Read form data with a handler parameter typed `Parser[SomeAttrs]` and call `.validate()`. The `errors` of its `ValidationError` have a message for each wrong field.
+- In links and `hx_*` attributes, use `request.url_path_for(handler, id=1)`, not `url_for`, so a forged Host header cannot change them. Add a query string after the path.
 
 ## Documentation
 
 - [llms.txt](https://getludic.dev/llms.txt): an index of the documentation, the catalog and the examples
-- [ludic-components skill](https://github.com/getludic/ludic/blob/main/skills/ludic-components/SKILL.md): components, the catalog, themes and type checking
-- [ludic-web skill](https://github.com/getludic/ludic/blob/main/skills/ludic-web/SKILL.md): endpoints, forms, htmx responses and safe URLs
+- [Guide for agents](https://github.com/getludic/ludic/blob/main/skills/ludic/SKILL.md): elements, components, the catalog, handlers, forms and htmx, with an example of an application
